@@ -1,4 +1,3 @@
-const crypto = require("crypto");
 const {getUniqueId} = require("./helper");
 
 class Post {
