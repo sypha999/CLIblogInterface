@@ -51,8 +51,7 @@ A simple command-line blog application built with Node.js that allows users to c
 
 ## Running the Application
 
-Start the CLI app with:
-
+Open the project on any Intelli J Idea and run the `index.js` file, or use the terminal to navigate to the project directory and execute with:
 `node index.js`
 
 
