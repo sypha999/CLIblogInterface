@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 
-import readline from "node:readline";
-import {
+const readline = require("node:readline");
+
+const {
     createPost,
     deletePost,
     editPost,
     displayPost
-} from "./service.js";
+} = require("./service.js");
 
 const rl = readline.createInterface({
     input: process.stdin,

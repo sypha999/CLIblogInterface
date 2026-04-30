@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-import Post from "./post.js";
-import {addToDatabase, readDatabase} from "./helper.js";
-import * as fs from "node:fs";
+const { Post } = require("./post");
+const { addToDatabase, readDatabase } = require("./helper");
+const fs = require("node:fs");
 
-export function createPost(title, content, author ) {
+function createPost(title, content, author ) {
     const db = readDatabase();
     const exists = db.some(post => post.title === title);
     if (exists) {
@@ -16,7 +16,7 @@ export function createPost(title, content, author ) {
     console.log(`Thank you ${author}, your post was created successfully.`);
 }
 
-export function deletePost(id, password){
+function deletePost(id, password){
 
     //Dummy admin password
     const adminPassword =  "Admin123"
@@ -44,7 +44,7 @@ export function deletePost(id, password){
 
 }
 
-export function editPost(creator, searchTitle, newTitle, content) {
+function editPost(creator, searchTitle, newTitle, content) {
     const db = readDatabase();
 
     const index = db.findIndex(
@@ -67,7 +67,8 @@ export function editPost(creator, searchTitle, newTitle, content) {
 
     console.log("Post updated successfully.");
 }
-export function displayPost(searchType, searchParameter) {
+
+function displayPost(searchType, searchParameter) {
     const db = readDatabase();
 
     let results = [];
@@ -120,3 +121,11 @@ function findByAuthor(db, author) {
         post => post.author.toLowerCase() === author.toLowerCase()
     );
 }
+
+
+module.exports = {
+  createPost,
+  deletePost,
+  editPost,
+  displayPost
+};

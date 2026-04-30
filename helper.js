@@ -38,7 +38,7 @@ function getUniqueId() {
 }
 
 module.exports = {
-    getUniqueId,
-    readDatabase,
-    addToDatabase,
+  getUniqueId,
+  addToDatabase,
+  readDatabase
 };
